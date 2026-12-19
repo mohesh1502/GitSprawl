@@ -153,7 +153,7 @@ test("the inline comparison follows the playhead without counting future commits
   assert.equal(page("sampleWarning").hidden,false);
   page("keydown").fire({key:"ArrowLeft",preventDefault(){}});
   assert.match(page("scrub")["aria-valuetext"],/1 of 3 commits/);
-  assert.equal(page("concentration").textContent,"engine · Inactive · 0 of 1 commits");
+  assert.equal(page("concentration").textContent,"engine · Inactive · 0 of 1 commit");
   assert.equal(page("comparison").textContent,"");
   assert.equal(page("sampleWarning").hidden,true);
   page("keydown").fire({key:"ArrowRight",preventDefault(){}});
