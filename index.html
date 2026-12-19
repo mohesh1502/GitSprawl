@@ -418,7 +418,7 @@ function reviewAt(at,selected){
     return {label:zones[i][0],pct,detail:n+" of "+seen+" commits ("+pct+"%) also changed this folder. Across the whole history so far it changed in "+hits[i]+" of "+total+" ("+base+"%)."};
   });
   const note=rows.length?"Ranked by shared commits. Each commit counts once per folder.":[singleCommitSummary(at,source),bridgeStatus(at,source)].filter(Boolean).join(" ");
-  const warning=seen>0&&seen<5?"Small sample · only "+seen+" commits in this folder. Rates may change sharply.":"";
+  const warning=seen>0&&seen<5?"Small sample · only "+seen+(seen===1?" commit":" commits")+" in this folder. Rates may change sharply.":"";
   const through=(data.demo?"Synthetic sample · ":"")+"Commits 1–"+total+" · "+frames[0][0]+" to "+frames[at][0]+" UTC";
   const title="When "+zones[source][0]+" changes";
   const scope=[selected<0?"Most active district by commits.":"",note,warning].filter(Boolean).join(" ");

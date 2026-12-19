@@ -14,7 +14,7 @@ function viewer(data=null){
       set innerHTML(value){if(value.startsWith("<span"))this.children=[node(),node(),node(),node()]},
       setAttribute(key,value){this[key]=value},showModal(){this.open=true},close(){this.open=false},
       querySelector(key){if(!parts.has(key))parts.set(key,node());return parts.get(key)},
-      getContext(){return new Proxy({},{get:(_,key)=>key==="setTransform"?()=>{this.paints=(this.paints||0)+1}:key==="fillText"?t=>find("printed").children.push(t):key==="createLinearGradient"||key==="createRadialGradient"?()=>({addColorStop(){}}):()=>{}})},
+      getContext(){return new Proxy({},{get:(_,key)=>key==="measureText"?t=>({width:Array.from(t).length*36}):key==="setTransform"?()=>{this.paints=(this.paints||0)+1}:key==="fillText"?t=>find("printed").children.push(t):key==="createLinearGradient"||key==="createRadialGradient"?()=>({addColorStop(){}}):()=>{}})},
       toBlob(fn){fn(null)}
     };
   }
@@ -207,4 +207,21 @@ test("candidate: partner names and bridges follow a scrub in both directions",()
   v("dismiss").onclick();
   assert.match(v("pair").textContent,[/No coupled folders/,/No repeated pair/,/engine \(2\)/][value]);
  }
+});
+
+test("long labels fit the poster while notes keep the whole path and singular wording",()=>{
+  const label="folder-"+"🏙".repeat(70)+"-suffix";
+  const page=viewer({title:"test",zones:[[label,["x"]]],frames:[
+    ["2026-01-01",1,1,[[0,1,1]],[],[1]]
+  ]});
+  page("districts").children[0].onclick();
+  const report=page("inspect").report(0,0);
+  assert.match(report.warning,/only 1 commit in/);
+  assert.ok(report.lines.includes("When "+label+" changes"));
+  const short=page("districts").children[0].children[1].textContent;
+  assert.equal(Array.from(short).length,24);
+  assert.ok(short.startsWith("folder-")&&short.includes("…")&&short.endsWith("-suffix"));
+  assert.ok(!short.includes("�"));
+  page("review").onclick();page("reviewPng").onclick();
+  assert.ok(page("printed").children.includes("When "+short+" changes"));
 });
