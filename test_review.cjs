@@ -217,6 +217,9 @@ test("long labels fit the poster while notes keep the whole path and singular wo
   page("districts").children[0].onclick();
   const report=page("inspect").report(0,0);
   assert.match(report.warning,/only 1 commit in/);
+  assert.match(page("concentration").textContent,/1 of 1 commit$/);
+  assert.equal(page("commitUnit").textContent,"commit");
+  assert.match(page("scrub")["aria-valuetext"],/1 of 1 commit$/);
   assert.ok(report.lines.includes("When "+label+" changes"));
   const short=page("districts").children[0].children[1].textContent;
   assert.equal(Array.from(short).length,24);

@@ -119,7 +119,7 @@ dialog::backdrop{background:#03060dcf}dialog h2{margin:0}dialog p{font-size:15px
 </main>
 <aside>
 <div><div class="small">Repository</div><h1 id="title"></h1></div>
-<div class="statline"><div><b id="commits"></b><span>commits</span></div><div><b id="files"></b><span>file paths</span></div><div><b id="lines"></b><span>churn</span></div></div>
+<div class="statline"><div><b id="commits"></b><span id="commitUnit">commits</span></div><div><b id="files"></b><span>file paths</span></div><div><b id="lines"></b><span>churn</span></div></div>
 <div class="choice"><div class="small">Tower height</div><div class="switch"><button id="hits" aria-pressed="true">File touches</button><button id="churn" aria-pressed="false">Line churn</button></div>
 <p id="explainer"></p></div>
 <div class="distwrap"><div class="flex"><div class="small">Districts</div><div class="group"><button id="undoView" hidden>Undo</button><button id="reset">Show all</button></div></div>
@@ -151,6 +151,7 @@ dialog::backdrop{background:#03060dcf}dialog h2{margin:0}dialog p{font-size:15px
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+function commitUnit(n){return n===1?"commit":"commits"}
 function compactPath(name,n=24){
   const chars=Array.from(name);
   return chars.length<=n?name:chars.slice(0,n/2-1).join("")+"…"+chars.slice(-n/2).join("");
@@ -391,7 +392,7 @@ function draw(g,w,h,at,poster=false){
     g.fillStyle="#f2f7ff";g.font="bold 42px sans-serif";g.fillText(data.title,42,111,820);
     g.font="24px monospace";g.textAlign="right";g.fillText(date(frames[at][0]),1156,60);
     g.textAlign="left";g.font="19px monospace";
-    g.fillText(display(frames[at][1])+" commits    "+display(frames[at][2])+" paths    "+(metric?"Line churn":"File touches")+"    Height ~ value ^ 0.57",44,h/unit-29);
+    g.fillText(display(frames[at][1])+" "+commitUnit(frames[at][1])+"    "+display(frames[at][2])+" paths    "+(metric?"Line churn":"File touches")+"    Height ~ value ^ 0.57",44,h/unit-29);
     g.restore();
   }
 }
@@ -436,7 +437,7 @@ function reviewPoster(at,report){
   g.fillStyle="#67f1d0";g.font="bold 32px monospace";
   g.fillText(report.through,84,h+63,w-168);
   g.fillStyle="#eeeff8";g.font="bold 44px sans-serif";const fitLabel=text=>g.measureText&&g.measureText(text)?.width>w-168?
-    zones.reduce((line,[name])=>name.length>24?line.split(name).join(compactPath(name)):line,text):text;
+    zones.reduce((line,[name])=>Array.from(name).length>24?line.split(name).join(compactPath(name)):line,text):text;
   g.fillText(fitLabel(report.title),84,h+134,w-168);
   g.fillStyle=report.warning?"#ffc16a":"#b8c7dc";g.font="30px sans-serif";
   g.fillText(report.warning||"Review checklist · Shared edits alone do not prove a dependency.",84,h+198,w-168);
@@ -494,11 +495,12 @@ function update(){
   }
   const dayLabel=date(ds);
   $("day").textContent=dayLabel;
+  $("commitUnit").textContent=commitUnit(num);
   $("commits").textContent=display(num);$("files").textContent=short(total);
   const churn=summaries[current].churn;
   $("lines").textContent=short(churn);$("lines").title=display(churn);
   $("scrub").value=current;
-  $("scrub").setAttribute("aria-valuetext",dayLabel+", "+num+" of "+frames[last][1]+" commits");
+  $("scrub").setAttribute("aria-valuetext",dayLabel+", "+num+" of "+frames[last][1]+" "+commitUnit(frames[last][1]));
   $("info").textContent="Commit "+display(num)+" of "+display(frames[last][1])+" · "+(chosen<0?"All districts":compactPath(zones[chosen][0],18));
   $("info").title=chosen<0?"All districts":zones[chosen][0];
   const vals=summaries[current].folders[metric];
@@ -528,7 +530,7 @@ function update(){
     $("sampleWarning").hidden=!seen||seen>=5;
     $("snapshot").style.setProperty("--accent",inks[chosen]);
     $("concentration").textContent=zones[chosen][0]+" · "+(data.folded&&chosen===8?"Grouped":
-      seen?display(seen)+" of "+display(num)+" commits":"Inactive · 0 of "+display(num)+" commits");
+      (seen?display(seen):"Inactive · 0")+" of "+display(num)+" "+commitUnit(num));
     $("comparison").textContent=top?
       zones[top.i][0]+" · "+display(top.n)+" shared · "+Math.round(top.n*100/seen)+"% here vs "+
       Math.round(states[current][3][top.i]*100/num)+"% overall":singleCommitSummary(current,chosen);
