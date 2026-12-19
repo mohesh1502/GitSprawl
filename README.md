@@ -74,3 +74,7 @@ node --test test_review.cjs
 ```
 
 The Python tests create disposable Git histories and check merges, deleted and binary files, Unicode paths, privacy, time buckets, grouping and shared commit counts. The optional Node tests run the seeded demo with a minimal DOM and check review totals and timeline changes.
+
+## License
+
+[MIT](LICENSE) © 2026 mohesh1502
