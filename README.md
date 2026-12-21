@@ -1,12 +1,16 @@
 # GitSprawl
 
-**Watch your Git history grow into a city.** Select a folder, see what changed alongside it and save a code review checklist. Runs offline with Git and Python.
+Turn Git history into a city and see which folders change together.
 
-![GitSprawl showing nine colorful districts and a timeline of 600 synthetic commits](preview.png)
+![CI](https://img.shields.io/github/actions/workflow/status/mohesh1502/GitSprawl/verify.yml?branch=main) ![License](https://img.shields.io/github/license/mohesh1502/GitSprawl) ![Release](https://img.shields.io/github/v/release/mohesh1502/GitSprawl)
 
-## Try it in 20 seconds
+[Try the interactive city](https://mohesh1502.github.io/GitSprawl/)
 
-Download the files and open [index.html](index.html) in a browser. The sample runs offline with no setup.
+![GitSprawl offline report using synthetic data](preview.png)
+
+## Quickstart
+
+For offline use, download the files and open [index.html](index.html).
 
 1. The demo opens on **web** at the final frame. Keep the timeline at commit 600 for the numbers below. If you already stepped back, focus the timeline and press **End**. Generated reports start with all districts visible.
 2. Find the bridge from **web** to **engine**. It represents 112 commits that edited both folders. The comparison below the districts changes with the playhead. A district that has yet to appear shows **Inactive**.
